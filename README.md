@@ -1,16 +1,42 @@
-# expense_tracker
+# Expense Tracker — Fullstack
 
-A new Flutter project.
+A cross-platform expense tracking app with a Flutter frontend and a Java Spring Boot REST API backend, backed by MySQL.
+
+## Overview
+
+Users can log expenses with a title, amount, category, and date, view spending broken down by category (bar chart + pie chart), and switch between light/dark themes. All data is persisted server-side via a REST API rather than stored only on-device.
+
+## Architecture
+
+```
+frontend/   Flutter app (Dart) — UI, state management, calls the backend API
+backend/    Spring Boot app (Java) — REST API, business logic, MySQL persistence
+```
+
+The frontend communicates with the backend over HTTP using JSON.
+
+## Tech Stack
+
+**Frontend:** Flutter, Dart, Riverpod, `http` package
+**Backend:** Java, Spring Boot, Spring Data JPA, MySQL, Lombok, Bean Validation
+**Architecture patterns:** layered backend (Controller → Service → Repository), DTOs decoupled from entities, centralized exception handling
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/expenses` | List all expenses |
+| POST | `/api/expenses` | Create a new expense |
+| DELETE | `/api/expenses/{id}` | Delete an expense by id |
 
 ## Getting Started
 
-This project is a starting point for a Flutter application.
+See the individual READMEs for setup instructions:
+- [`frontend/README.md`](frontend/README.md) — running the Flutter app
+- [`backend/README.md`](backend/README.md) — running the Spring Boot API and setting up MySQL
 
-A few resources to get you started if this is your first Flutter project:
+Both need to be running simultaneously for the app to work end-to-end.
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## Notes
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- The backend externalizes database credentials via environment variables (`DB_USERNAME`, `DB_PASSWORD`) — no secrets are committed to this repo.
