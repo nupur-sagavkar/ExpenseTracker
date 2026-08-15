@@ -33,7 +33,7 @@ The frontend communicates with the backend over HTTP using JSON.
 
 See the individual READMEs for setup instructions:
 - [`frontend/README.md`](frontend/README.md) — running the Flutter app
-- [`backend/README.md`](backend/README.md) — running the Spring Boot API and setting up MySQL
+
 
 Both need to be running simultaneously for the app to work end-to-end.
 
